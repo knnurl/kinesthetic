@@ -19,7 +19,7 @@ top), which gives the web UI, hand-gesture (ToF) control, and OTA.
 
 ## Hardware
 
-The sculpture runs on a custom driver PCB designed in KiCad 9. It combines an ESP32-C3 SuperMini, a TMC2209 stepper driver with single-wire UART control, a 74HCT245 3.3 V to 5 V LED level shift and a 9 to 20 V input, on a 40 x 75 mm 2-layer board. The schematic, PCB, Gerbers, BOM, pinouts and renders are in [hardware/driver-board](hardware/driver-board/).
+The sculpture runs on a custom driver PCB designed in KiCad 9. It combines an ESP32-C3 SuperMini, a TMC2209 stepper driver with single-wire UART control, a 74HCT245 3.3 V to 5 V LED level shift and a 9 to 20 V input with an MP1584EN buck to 5 V, on a 50 x 80 mm 2-layer board. The schematic, PCB, Gerbers, BOM, pinouts and renders are in [hardware/driver-board](hardware/driver-board/).
 
 ![Driver board](hardware/driver-board/images/pcb-top.png)
 

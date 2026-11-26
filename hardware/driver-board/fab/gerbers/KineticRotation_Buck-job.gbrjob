@@ -5,17 +5,17 @@
       "Application": "Pcbnew",
       "Version": "9.0.6"
     },
-    "CreationDate": "2026-11-26T20:45:10+00:00"
+    "CreationDate": "2026-11-26T21:17:43+00:00"
   },
   "GeneralSpecs": {
     "ProjectId": {
-      "Name": "KineticRotation",
+      "Name": "KineticRotation_Buck",
       "GUID": "4b696e65-7469-4635-926f-746174696f6e",
       "Revision": "rev?"
     },
     "Size": {
-      "X": 40.05,
-      "Y": 88.05
+      "X": 50.05,
+      "Y": 80.05
     },
     "LayerNumber": 2,
     "BoardThickness": 1.6,
@@ -34,47 +34,47 @@
   ],
   "FilesAttributes": [
     {
-      "Path": "KineticRotation-F_Cu.gtl",
+      "Path": "KineticRotation_Buck-F_Cu.gtl",
       "FileFunction": "Copper,L1,Top",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "KineticRotation-B_Cu.gbl",
+      "Path": "KineticRotation_Buck-B_Cu.gbl",
       "FileFunction": "Copper,L2,Bot",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "KineticRotation-F_Paste.gtp",
+      "Path": "KineticRotation_Buck-F_Paste.gtp",
       "FileFunction": "SolderPaste,Top",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "KineticRotation-B_Paste.gbp",
+      "Path": "KineticRotation_Buck-B_Paste.gbp",
       "FileFunction": "SolderPaste,Bot",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "KineticRotation-F_Silkscreen.gto",
+      "Path": "KineticRotation_Buck-F_Silkscreen.gto",
       "FileFunction": "Legend,Top",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "KineticRotation-B_Silkscreen.gbo",
+      "Path": "KineticRotation_Buck-B_Silkscreen.gbo",
       "FileFunction": "Legend,Bot",
       "FilePolarity": "Positive"
     },
     {
-      "Path": "KineticRotation-F_Mask.gts",
+      "Path": "KineticRotation_Buck-F_Mask.gts",
       "FileFunction": "SolderMask,Top",
       "FilePolarity": "Negative"
     },
     {
-      "Path": "KineticRotation-B_Mask.gbs",
+      "Path": "KineticRotation_Buck-B_Mask.gbs",
       "FileFunction": "SolderMask,Bot",
       "FilePolarity": "Negative"
     },
     {
-      "Path": "KineticRotation-Edge_Cuts.gm1",
+      "Path": "KineticRotation_Buck-Edge_Cuts.gm1",
       "FileFunction": "Profile",
       "FilePolarity": "Positive"
     }
