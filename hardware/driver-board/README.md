@@ -2,7 +2,7 @@
 
 Custom controller PCB for the counter-rotating disc sculpture. One board drives the stepper that turns the bevel differential, two addressable LED channels, and a local pot and button interface or a ToF gesture sensor. It is designed in KiCad 9 (project `KineticRotation_Buck`).
 
-![Top render](images/pcb-top.png)
+![Top render](images/board-v1-top.png)
 
 ## Summary
 
