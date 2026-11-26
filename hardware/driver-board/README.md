@@ -4,6 +4,12 @@ Custom controller PCB for the counter-rotating disc sculpture. One board drives 
 
 ![Top render](images/board-v1-top.png)
 
+## Built boards
+
+Ten boards were built and brought up.
+
+![Assembled driver boards on the bench](images/boards-assembled.jpg)
+
 ## Summary
 
 | | |
@@ -38,7 +44,7 @@ Custom controller PCB for the counter-rotating disc sculpture. One board drives 
 kicad/      KiCad 9 project: schematic, PCB, project file
 fab/        Gerbers, Excellon drill, zipped Gerber set for ordering, BOM (CSV)
 schematic.pdf
-images/     3D renders, top and bottom
+images/     3D renders, top and bottom, and a photo of the built boards
 ```
 
 The fab outputs were regenerated from the current PCB with `kicad-cli` 9.0. DRC: 0 violations, 0 unconnected items. ERC flags 3 `power_pin_not_driven` errors because the input and buck output rails have no PWR_FLAG symbols. This is a schematic annotation gap, not a circuit fault. C6 is 220 uF in the schematic and BOM but still labelled 200 uF on the PCB footprint, so fit 220 uF.
