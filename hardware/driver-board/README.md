@@ -8,7 +8,7 @@ Custom controller PCB for the counter-rotating disc sculpture. One board drives 
 
 Ten boards were built and brought up.
 
-![Assembled driver boards on the bench](images/boards-assembled.jpg)
+![Assembled driver boards on the bench](images/boards-built.jpg)
 
 ## Summary
 

@@ -1,6 +1,10 @@
 # Kinetic Sculpture firmware
 
-![The sculpture running at Mo:Dem Festival 2026](images/sculpture.gif)
+<p align="center">
+  <img src="images/sculpture.webp" alt="The sculpture running at Mo:Dem Festival 2026" width="360">
+  <img src="hardware/driver-board/images/boards-built.jpg" alt="Ten driver boards during assembly" width="360">
+</p>
+<p align="center"><em>Left: the sculpture at Mo:Dem Festival 2026, Croatia. Right: the ten driver boards during assembly.</em></p>
 
 ESP32-C3 firmware for the counter-rotating moiré sculpture (TMC2209 stepper).
 Single sketch, three build variants, web UI + wireless updates.
