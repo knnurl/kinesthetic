@@ -1,0 +1,50 @@
+# Driver board (KineticRotation)
+
+Custom controller PCB for the counter-rotating disc sculpture. One board drives the stepper that turns the bevel differential, two addressable LED channels, and a local pot and button interface. It is designed in KiCad 9.
+
+![Top render](images/pcb-top.png)
+
+## Summary
+
+| | |
+|---|---|
+| Size | 40 x 75 mm, 2 layers, 1.6 mm FR-4, 4 x M3 mounting holes |
+| MCU | ESP32-C3 SuperMini (Wi-Fi, through-hole castellated module) |
+| Motor driver | TMC2209 SilentStepStick, single-wire UART control |
+| Input | 9 to 20 V DC barrel jack (12 V nominal) |
+| Logic rail | L7805 (TO-220, tab down) to 5 V, then the module's own 3.3 V LDO |
+| LED output | 2 channels, 3.3 V to 5 V through a 74HCT245, 330 R series resistors |
+| Local control | JST-EH 5-pin: pot plus 2 buttons, or a ToF gesture sensor over I2C |
+
+## Circuit notes
+
+- **Stepper.** STEP, DIR and EN come from GPIO6, GPIO5 and GPIO7. The TMC2209 UART is wired single-wire: GPIO4 (TX) feeds GPIO10 (RX) through a 1 k resistor, and GPIO10 connects to the driver's PDN_UART pin. MS1 and MS2 are tied to GND, so the driver's UART address is 0. Motor current, microstepping and StealthChop are set in firmware over UART.
+- **Motor supply.** VM comes directly from the input rail, with 1000 uF of bulk capacitance plus 100 uF and 100 nF of local decoupling at the driver.
+- **LEDs.** GPIO20 and GPIO21 are buffered by a 74HCT245 powered from 5 V. The HCT input threshold accepts 3.3 V logic, so the WS2812-class LEDs see a full 5 V data swing. Each output has a 330 R series resistor to damp ringing on the cable. In practice only GPIO20 is used: the ESP32-C3 has two RMT TX channels and FastAccelStepper takes one, so the two LED rings are chained on one data line and addressed as segments.
+- **Control header (J2).** It has two uses, chosen at build time. In pot and button builds, the pot wiper is on GPIO3 (ADC1), the enable button on GPIO1 and the mode button on GPIO2. In gesture builds, a ToF10120 distance sensor uses GPIO1 (SDA) and GPIO3 (SCL) over I2C. The header supplies 3.3 V, so the pot output stays inside the ADC range.
+
+## Connectors
+
+| Ref | Function | Pinout |
+|---|---|---|
+| J7 | Power in | Barrel jack, centre positive, 9 to 20 V |
+| J1 | Stepper | 1 B1, 2 A1, 3 A2, 4 B2 (bipolar NEMA 17) |
+| J3 | LEDs | 1 GND, 2 data 1, 3 data 2, 4 +5 V |
+| J2 | Pot and buttons, or ToF | 1 GND, 2 GPIO3 (pot / SCL), 3 GPIO1 (enable button / SDA), 4 GPIO2 (mode button), 5 +3.3 V |
+
+## Files
+
+```
+kicad/      KiCad 9 project: schematic, PCB, project file
+fab/        Gerbers, Excellon drill, zipped Gerber set for ordering, BOM (CSV)
+schematic.pdf
+images/     3D renders, top and bottom
+```
+
+The fab outputs were regenerated from the current PCB with `kicad-cli` 9.0. DRC: 0 violations, 0 unconnected items. ERC flags 3 `power_pin_not_driven` errors because the input and regulator rails have no PWR_FLAG symbols. This is a schematic annotation gap, not a circuit fault.
+
+The custom footprints (`aa_footprints`, ESP32-C3 SuperMini, TMC2209) are embedded in the PCB file, so the board opens without extra libraries.
+
+## Firmware
+
+The firmware is [kinetic_sculpture.ino](../../kinetic_sculpture.ino) in the repo root, built with FastAccelStepper and TMCStepper. Its pin constants match this board. It has three build variants: ToF hand gestures with a web UI and OTA, ToF only, or pot and buttons only.
